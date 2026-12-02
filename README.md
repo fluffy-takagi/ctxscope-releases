@@ -32,14 +32,20 @@ ctxscope stop     # 常駐プロセスを止める
 
 ブラウザで `http://127.0.0.1:7380` を開くと、リクエストの一覧と、各リクエストで LLM が読んだ内容を見られます。
 
-記録は自分のコンピューターの `~/.local/share/ctxscope/` だけに保存され、外部には送られません。会話の全文が入るので、取り扱いに注意してください。
+記録はメモリの中にだけ置かれ、ctxscope が止まると消えます。外部には送られません。ctxscope は、`claude` と UI をどちらも閉じて 10 分経つと自動で止まります。
+
+あとから見返したいときは、保存先のファイルを指定します。会話の全文が入るので、取り扱いに注意してください。
+
+```bash
+ctxscope run --db ~/ctxscope.db
+```
 
 ## アンインストール
 
 ```bash
 ctxscope stop
 rm ~/.local/bin/ctxscope
-rm -r ~/.local/share/ctxscope   # 記録も消す場合
+rm -r ~/.local/share/ctxscope   # ログも消す場合
 ```
 
 ## English
@@ -51,4 +57,4 @@ curl -fsSL https://raw.githubusercontent.com/fluffy-takagi/ctxscope-releases/mai
 ctxscope run
 ```
 
-Then open `http://127.0.0.1:7380`. Recordings stay on your computer under `~/.local/share/ctxscope/`.
+Then open `http://127.0.0.1:7380`. Recordings are kept in memory only and disappear when ctxscope stops. Pass `--db <file>` to keep them.
