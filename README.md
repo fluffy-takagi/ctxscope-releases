@@ -7,6 +7,7 @@ Claude Code が API に送るリクエストを中継して記録し、コンテ
 ## 動作環境
 
 - Linux（x86_64 / arm64）。Windows では WSL の中で使います
+- macOS（Apple Silicon / Intel）
 - Claude Code（`claude` コマンド）
 
 ## インストール
@@ -50,7 +51,7 @@ rm -r ~/.local/share/ctxscope   # ログも消す場合
 
 ## English
 
-ctxscope is a local tool that records the requests Claude Code sends to the API and shows the full context in your browser. It runs on Linux (x86_64 / arm64), including WSL on Windows.
+ctxscope is a local tool that records the requests Claude Code sends to the API and shows the full context in your browser. It runs on Linux (x86_64 / arm64, including WSL on Windows) and macOS (Apple Silicon / Intel).
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/fluffy-takagi/ctxscope-releases/main/install.sh | sh
